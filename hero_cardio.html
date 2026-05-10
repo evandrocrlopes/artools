@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Cardio Assist - Hero Section</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons (Lucide via Iconify) -->
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- GSAP & Lenis for Premium Motion -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <!-- Tailwind Config Sync with Design System -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        manrope: ['Manrope', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Geist Mono', 'monospace'],
+                    },
+                    colors: {
+                        primary: '#ffffff',
+                        accent: '#f4f4f5',
+                        neutral: '#09090b',
+                        surface: '#18181b',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Core Styling */
+        body { 
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            /* Disable native scrollbar for an Apple-like clean look */
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Typography Enhancements */
+        .text-gradient-white {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.85) 50%, rgba(255,255,255,0.4) 100%);
+        }
+
+        /* Cinematic Reveal Animations */
+        @keyframes fadeSlideIn {
+            0% { opacity: 0; transform: translateY(30px) scale(0.98); filter: blur(10px); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); }
+        }
+
+        .fade-in-up { 
+            animation: fadeSlideIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+            opacity: 0; 
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+
+        /* Premium Buttons */
+        .shiny-btn {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .shiny-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: conic-gradient(transparent, rgba(255,255,255,0.3), transparent 30%);
+            animation: spin 4s linear infinite;
+        }
+        .shiny-btn::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            background: #000;
+            border-radius: inherit;
+            transition: background 0.4s ease;
+        }
+        .shiny-btn span {
+            position: relative;
+            z-index: 10;
+        }
+        .shiny-btn:hover {
+            box-shadow: 0 0 30px rgba(255,255,255,0.15);
+            transform: scale(1.02);
+            border-color: rgba(255,255,255,0.4);
+        }
+        .shiny-btn:hover::after {
+            background: rgba(10,10,10,1);
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Accessibility: Reduced motion fallback */
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in-up { animation: none; opacity: 1; transform: none; filter: none; }
+            .animate-pulse, .shiny-btn::before { animation: none; }
+        }
+
+        /* Cinematic Video Loader */
+        #video-loader {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            z-index: 5;
+            transition: opacity 0.8s ease;
+        }
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-left-color: #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Minimalist Header (Overlaid, sophisticated, pure design system) -->
+    <header class="fixed top-0 left-0 w-full z-50 py-6 px-6 md:px-12 flex justify-between items-center fade-in-up">
+        <div class="text-white/90 font-manrope font-semibold text-lg tracking-wide flex items-center gap-3 cursor-pointer">
+            <div class="w-6 h-6 rounded-full border border-white/30 flex items-center justify-center bg-white/10 backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"></span>
+            </div>
+            Cardio Assist
+        </div>
+        <nav class="hidden md:flex gap-8 items-center text-xs font-mono uppercase tracking-[0.15em] text-white/60">
+            <a href="#" class="hover:text-white transition-colors duration-300">A Clínica</a>
+            <a href="#" class="hover:text-white transition-colors duration-300">Especialidades</a>
+            <a href="#" class="hover:text-white transition-colors duration-300">Contato</a>
+        </nav>
+    </header>
+
+    <!-- Smooth Scrolling Wrapper -->
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- 
+                HERO SECTION 
+                - 250vh height ensures enough scroll runway to perform the scrub effect.
+            -->
+            <section id="hero-section" class="relative h-[250vh] bg-black">
+                
+                <!-- Sticky Container (Holds the video and content perfectly centered while scrolling) -->
+                <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+                    
+                    <!-- Preloader -->
+                    <div id="video-loader">
+                        <div class="spinner"></div>
+                    </div>
+
+                    <!-- Cinematic Background (Autoplay Parallax for Max Fluidity) -->
+                    <video id="hero-video" class="absolute inset-0 w-full h-full object-cover scale-[1.05] z-0" style="will-change: transform;" autoplay loop muted playsinline preload="auto">
+                        <source src="assets/raw_files/video_pen_mics.mp4" type="video/mp4">
+                    </video>
+
+                    <!-- Optical Overlays (Preserves legibility without killing the imagery) -->
+                    <!-- 1. Darkens everything slightly (removed mix-blend-multiply for scroll performance) -->
+                    <div class="absolute inset-0 bg-black/40 z-10"></div>
+                    <!-- 2. Strong gradient top and bottom for header and visual stability -->
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-black/90 z-10 pointer-events-none"></div>
+                    <!-- 3. Soft vignette pushing focus to the center -->
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(0,0,0,0)_0%,_rgba(0,0,0,0.6)_100%)] z-10 pointer-events-none"></div>
+
+                    <!-- Hero Composition -->
+                    <div id="hero-content" class="relative z-20 w-full max-w-5xl mx-auto px-6 text-center flex flex-col items-center mt-16 md:mt-0" style="will-change: opacity, transform;">
+                        
+                        <!-- High-Tech Badge -->
+                        <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8 fade-in-up delay-100">
+                            <span class="text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] text-white/70">Medicina de Alta Complexidade</span>
+                        </div>
+
+                        <!-- H1 Heroico & Memorável -->
+                        <h1 class="font-manrope font-bold text-6xl md:text-8xl lg:text-[8rem] xl:text-[9rem] tracking-tighter leading-[0.95] mb-8 fade-in-up delay-200">
+                            <span class="text-gradient-white drop-shadow-[0_0_40px_rgba(255,255,255,0.15)]">Cardio Assist</span>
+                        </h1>
+
+                        <!-- Subtitle Sofisticado -->
+                        <p class="text-lg md:text-2xl text-white/60 font-sans max-w-2xl mx-auto mb-12 fade-in-up delay-300 font-light tracking-wide leading-relaxed">
+                            referência em cirurgia cardíaca minimamente invasiva
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-5 fade-in-up delay-400 w-full sm:w-auto">
+                            
+                            <!-- Primary CTA -->
+                            <button class="shiny-btn rounded-full px-10 py-4 w-full sm:w-auto cursor-pointer">
+                                <span class="flex items-center justify-center gap-3 font-mono text-xs md:text-sm uppercase tracking-[0.15em] text-white">
+                                    Nossos serviços
+                                    <span class="iconify text-lg" data-icon="lucide:arrow-right"></span>
+                                </span>
+                            </button>
+                            
+                            <!-- Secondary CTA (Subtle, Premium WhatsApp reference) -->
+                            <!-- Uses a very controlled, elegant hint of emerald green purely on hover -->
+                            <button class="group px-10 py-4 rounded-full border border-white/20 bg-white/5 backdrop-blur-md hover:border-white/40 hover:bg-white/10 transition-all duration-500 w-full sm:w-auto flex items-center justify-center gap-3 relative overflow-hidden cursor-pointer">
+                                <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/0 via-emerald-500/10 to-emerald-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                                <span class="iconify text-lg text-white/50 group-hover:text-emerald-400 transition-colors duration-500 relative z-10" data-icon="lucide:message-circle"></span>
+                                <span class="font-mono text-xs md:text-sm uppercase tracking-[0.15em] text-white/80 group-hover:text-white transition-colors duration-500 relative z-10">Fale conosco</span>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 
+                Buffer Section 
+                - Demonstrates the end of the scroll behavior so the user can verify the hero motion.
+            -->
+            <section class="h-screen bg-[#050505] relative z-20 border-t border-white/5 flex flex-col items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.03)_0%,_transparent_100%)] pointer-events-none"></div>
+                <span class="iconify text-4xl text-white/20 mb-6 animate-pulse" data-icon="lucide:activity"></span>
+                <p class="text-white/30 font-mono text-xs tracking-[0.3em] uppercase">Continuação da página</p>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Logic Setup -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Lenis Initialization (Buttery Smooth Scroll)
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                smoothTouch: false,
+            });
+
+            // (Native RAF loop removed to prevent double-tick bug, GSAP ticker below drives Lenis perfectly)
+
+            // 2. GSAP & ScrollTrigger Setup
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Sync Lenis scroll with ScrollTrigger
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add((time) => {
+                lenis.raf(time * 1000);
+            });
+            gsap.ticker.lagSmoothing(0, 0);
+
+            // 3. Ultra-Fluid Architecture: Autoplay Parallax
+            // Seeking non-keyframe videos is notoriously slow. Playing it on loop + animating the container guarantees 100% 60fps.
+            const video = document.getElementById('hero-video');
+            const loader = document.getElementById('video-loader');
+
+            function initUltraFluidParallax() {
+                // Hide loader gracefully
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 800);
+
+                // Play video normally (handled by browser media engine, no lag)
+                video.play().catch(()=>{});
+
+                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (prefersReducedMotion) return;
+
+                // 1. Video Parallax (Scales down and shifts down subtly)
+                gsap.to(video, {
+                    scrollTrigger: {
+                        trigger: "#hero-section",
+                        start: "top top",
+                        end: "bottom top",
+                        scrub: true,
+                    },
+                    y: 150, // Subtle push down
+                    scale: 1, // Shrinks from 1.05 down to 1 to create depth
+                    ease: "none"
+                });
+
+                // 2. Content Parallax (Moves up faster and fades out)
+                gsap.to("#hero-content", {
+                    scrollTrigger: {
+                        trigger: "#hero-section",
+                        start: "top top",
+                        end: "center top",
+                        scrub: true,
+                    },
+                    opacity: 0,
+                    y: -120,
+                    scale: 0.95,
+                    ease: "none"
+                });
+            }
+
+            // Bind Video Load Event
+            if (video.readyState >= 2) {
+                initUltraFluidParallax();
+            } else {
+                video.addEventListener('loadeddata', initUltraFluidParallax);
+                video.load();
+            }
+        });
+    </script>
+</body>
+</html>
